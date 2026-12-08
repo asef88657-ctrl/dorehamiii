@@ -1,0 +1,632 @@
+/* ========================================================================
+   دورهمی — به‌روزرسانی بصری
+   الهام محدود از حس گرم فایل «کافه گفتگو»؛ بدون کپی لوگو یا چیدمان برند آن.
+   ساختار چندبخشی، متن‌ها، جریان‌ها و کنترل‌های دسترس‌پذیری حفظ می‌شوند.
+   ======================================================================== */
+
+.site-header {
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 18px rgba(54, 39, 25, 0.055);
+}
+
+.header-inner {
+  min-height: 72px;
+}
+
+.brand {
+  gap: 11px;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+.nav-btn {
+  min-height: 44px;
+  border-radius: 14px;
+}
+
+.nav-btn[aria-current="page"] {
+  background: var(--bg-accent-soft);
+  border-color: transparent;
+  color: var(--brand-primary);
+}
+
+.header-tools .icon-btn {
+  background: var(--bg-surface);
+  border-radius: 14px;
+}
+
+.a11y-panel {
+  background: var(--bg-surface-muted);
+}
+
+.mobile-nav {
+  background: var(--bg-surface);
+  box-shadow: 0 -6px 22px rgba(54, 39, 25, 0.09);
+}
+
+.mobile-nav-btn {
+  border-radius: 13px;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  border-color: rgba(96, 67, 47, 0.13);
+  box-shadow: 0 18px 46px rgba(54, 39, 25, 0.085);
+  background: var(--sky-gradient);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  background: var(--bg-accent-soft);
+  border-color: transparent;
+  color: var(--brand-primary);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--status-success);
+}
+
+.hero h1 {
+  max-width: 26ch;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.5;
+}
+
+.hero p {
+  line-height: 1.95;
+}
+
+.hero-pillar {
+  border-radius: var(--radius-pill);
+  border-color: rgba(96, 67, 47, 0.1);
+  box-shadow: 0 3px 10px rgba(54, 39, 25, 0.035);
+}
+
+.btn {
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-warm {
+  box-shadow: 0 7px 18px rgba(72, 48, 30, 0.13);
+}
+
+.btn-primary:hover,
+.btn-warm:hover {
+  transform: translateY(-1px);
+}
+
+.section-header h2 {
+  letter-spacing: -0.025em;
+  line-height: 1.55;
+}
+
+.filter-box,
+.wizard-card,
+.panel-box,
+.card {
+  border-radius: 21px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-box {
+  background: var(--bg-surface-elevated);
+  padding: 18px;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="time"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  border-radius: 13px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(96, 67, 47, 0.13);
+}
+
+.cat-chip {
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+}
+
+.cards-grid {
+  gap: 18px;
+}
+
+.card {
+  border-color: rgba(96, 67, 47, 0.11);
+  box-shadow: 0 7px 22px rgba(54, 39, 25, 0.055);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.card-promoted {
+  border-color: var(--brand-warm);
+  box-shadow: 0 8px 24px rgba(185, 95, 56, 0.12);
+}
+
+.card-cover {
+  min-height: 112px;
+  padding: 18px;
+}
+
+.cover-tone-green {
+  background: linear-gradient(135deg, #e3eadc 0%, #f3f4eb 100%);
+  color: #40523f;
+}
+.cover-tone-amber {
+  background: linear-gradient(135deg, #f1e2d1 0%, #faf2e8 100%);
+  color: #60442e;
+}
+.cover-tone-blue {
+  background: linear-gradient(135deg, #e5e7df 0%, #f4f1e9 100%);
+  color: #494a3d;
+}
+.cover-tone-plum {
+  background: linear-gradient(135deg, #eee2db 0%, #f8f0e9 100%);
+  color: #624a3e;
+}
+.cover-tone-sand {
+  background: linear-gradient(135deg, #ece1d1 0%, #f8f1e6 100%);
+  color: #51402e;
+}
+
+[data-theme="dark"] .cover-tone-green {
+  background: linear-gradient(135deg, #2d392b 0%, #252e24 100%);
+  color: #dce9d4;
+}
+[data-theme="dark"] .cover-tone-amber {
+  background: linear-gradient(135deg, #3c2e21 0%, #30251c 100%);
+  color: #f1d8be;
+}
+[data-theme="dark"] .cover-tone-blue {
+  background: linear-gradient(135deg, #30312b 0%, #292822 100%);
+  color: #e2dfd2;
+}
+[data-theme="dark"] .cover-tone-plum {
+  background: linear-gradient(135deg, #382b28 0%, #2d2421 100%);
+  color: #eddbd2;
+}
+[data-theme="dark"] .cover-tone-sand {
+  background: linear-gradient(135deg, #393024 0%, #2d271f 100%);
+  color: #ede0ca;
+}
+
+.card-body {
+  padding: 18px;
+  gap: 11px;
+}
+
+.card-title {
+  line-height: 1.65;
+}
+
+.card-footer {
+  background: var(--bg-surface-muted);
+  border-top-color: var(--border-subtle);
+}
+
+.badge,
+.nav-badge {
+  letter-spacing: 0;
+}
+
+.notice {
+  border-radius: 15px;
+  line-height: 1.85;
+}
+
+.wizard-card {
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.step-item {
+  border-radius: 13px;
+}
+
+.tab-btn {
+  border-radius: 13px;
+}
+
+.panel-box {
+  padding: 20px;
+}
+
+.modal-dialog {
+  border-radius: 24px;
+}
+
+.site-footer {
+  border-top-color: var(--border-subtle);
+}
+
+.group-filter-grid {
+  grid-template-columns: 1fr;
+}
+
+#groups-personal-status:empty {
+  display: none;
+}
+
+.group-card .card-footer {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .group-filter-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .group-filter-grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .hero {
+    min-height: 310px;
+    padding-inline-end: 275px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* تصویرسازی تزئینی و عمومی؛ نشانهٔ برند جداگانه‌ای کپی نشده است. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: 38px;
+    top: 50%;
+    width: 205px;
+    height: 205px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(96, 67, 47, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 253, 249, 0.32);
+    box-shadow: 0 0 0 15px rgba(120, 129, 107, 0.07), 0 0 0 38px rgba(201, 110, 67, 0.045);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "☕";
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: 98px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(96, 67, 47, 0.09);
+    border-radius: 26px 26px 34px 34px;
+    background: var(--bg-surface);
+    box-shadow: 0 14px 30px rgba(54, 39, 25, 0.12);
+    font-size: 42px;
+    pointer-events: none;
+  }
+}
+
+/* شش گزینهٔ ناوبری موبایل؛ در تبلت نیز منوی پایین حفظ می‌شود تا هدر فشرده نشود. */
+.mobile-nav {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.mobile-nav-btn {
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 0.62rem;
+}
+
+@media (min-width: 860px) and (max-width: 1039px) {
+  body {
+    padding-bottom: 84px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: grid;
+  }
+
+  .toast-region {
+    bottom: 76px;
+    left: 16px;
+    right: 16px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1040px) {
+  body {
+    padding-bottom: 32px;
+  }
+
+  .desktop-nav {
+    display: flex;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 859px) {
+  .header-tools .icon-btn {
+    min-width: 42px;
+    padding-inline: 9px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 22px 18px;
+    margin-block: 14px 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.48rem, 7vw, 1.9rem);
+  }
+
+  .hero-pillar {
+    line-height: 1.65;
+  }
+
+  .filter-box,
+  .wizard-card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .btn-primary:hover,
+  .btn-warm:hover {
+    transform: none;
+  }
+}
+
+.group-place {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.group-status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group-status-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.group-status-list li:last-child {
+  border-bottom: 0;
+}
+
+#groups-personal-status .hint {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* فرم کوچک ثبت ایمیل؛ از همان توکن‌ها و الگوی کارت پروژه استفاده می‌کند. */
+.email-signup-section {
+  margin: 8px 0 24px;
+  scroll-margin-top: 92px;
+}
+
+.email-signup-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 26px;
+  padding: 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.email-signup-eyebrow {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-accent-soft);
+  color: var(--brand-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.email-signup-copy h2 {
+  margin: 10px 0 6px;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.email-signup-copy p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.email-signup-form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.email-signup-form .field {
+  gap: 6px;
+}
+
+.email-signup-form input[type="email"] {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  outline: none;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.email-signup-form input[type="email"]:focus-visible,
+.email-signup-consent input:focus-visible {
+  border-color: var(--brand-primary);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.email-signup-form input[type="email"][aria-invalid="true"] {
+  border-color: var(--status-danger);
+  background: var(--bg-danger-soft);
+}
+
+.email-signup-purpose {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--brand-warm);
+  border-radius: 10px;
+  background: var(--bg-warm-soft);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.85;
+}
+
+.email-signup-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.email-signup-consent input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+  accent-color: var(--brand-primary);
+}
+
+.email-signup-submit {
+  width: 100%;
+  min-height: 46px;
+}
+
+.email-signup-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid currentColor;
+  border-left-color: transparent;
+  border-radius: 50%;
+  animation: email-signup-spin 0.75s linear infinite;
+}
+
+.email-signup-spinner[hidden],
+.email-signup-status[hidden] {
+  display: none;
+}
+
+@keyframes email-signup-spin {
+  to { transform: rotate(360deg); }
+}
+
+.email-signup-status {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--status-info);
+  border-radius: 12px;
+  background: var(--bg-info-soft);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.email-signup-status.is-success {
+  border-color: var(--status-success);
+  background: var(--bg-accent-soft);
+}
+
+.email-signup-status.is-error {
+  border-color: var(--status-danger);
+  background: var(--bg-danger-soft);
+}
+
+.email-signup-note {
+  margin: -3px 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .email-signup-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .email-signup-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email-signup-spinner {
+    animation-duration: 1.8s;
+  }
+}

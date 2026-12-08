@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-font-size="md" data-contrast="normal" data-reduced-motion="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5efe5" />
+  <title>دورهمی — نمونه اولیه پلتفرم رویدادها و دورهمی‌های حضوری</title>
+  <meta name="description" content="نمونه اولیه قابل اجرا برای پیدا کردن، ساختن و میزبانی دورهمی‌ها و رویدادهای حضوری به زبان فارسی." />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/visual-refresh.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+  <!-- بنر شفاف داده نمونه -->
+  <div class="demo-banner" role="region" aria-label="اطلاعیه نمونه اولیه">
+    <div class="container demo-banner-inner">
+      <div class="demo-banner-text">
+        <span aria-hidden="true">🧪</span>
+        <span>
+          <strong>نسخه نمونه اولیه (نمایشی):</strong>
+          داده‌های نمایشی بخش‌های اصلی در <code>localStorage</code> همین مرورگر ذخیره می‌شوند؛ فرم ثبت ایمیل نمایشی است و ایمیل را ارسال یا ذخیره نمی‌کند. لطفاً اطلاعات واقعی یا حساس وارد نکنید.
+        </span>
+      </div>
+      <div class="demo-banner-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-demo">بازنشانی داده نمونه</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-demo">پاک‌سازی همه داده‌های نمونه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- هدر اصلی -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-nav="explore" aria-label="بازگشت به صفحه اصلی دورهمی">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="var(--brand-primary)" />
+          <circle cx="14" cy="18" r="6" fill="#FAF7F2" fill-opacity="0.92" />
+          <circle cx="22" cy="18" r="6" fill="#F09A56" fill-opacity="0.9" />
+        </svg>
+        <span>
+          دورهمی
+          <span class="brand-subtitle">قرارهای حضوری، با جزئیات روشن</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="ناوبری اصلی">
+        <button type="button" class="nav-btn" data-nav="explore" aria-current="page">کاوش رویدادها</button>
+        <button type="button" class="nav-btn" data-nav="groups">گروه‌ها</button>
+        <button type="button" class="nav-btn" data-nav="venues">مکان‌ها</button>
+        <button type="button" class="nav-btn" data-nav="create">ساخت رویداد</button>
+        <button type="button" class="nav-btn" data-nav="dashboard">پنل من</button>
+        <button type="button" class="nav-btn" data-nav="moderation">
+          نظارت (آزمایشی)
+          <span class="nav-badge" id="nav-reports-count" aria-label="گزارش‌های در انتظار بررسی">۱</span>
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="icon-btn" id="btn-auth-open" aria-label="ورود با کد یک‌بارمصرف ایمیل">
+          <span aria-hidden="true">✉</span>
+          <span id="auth-button-label">ورود</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme-toggle" aria-label="تغییر حالت روشن و تاریک">
+          <span class="theme-icon-wrap" id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label">روشن</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-a11y-toggle" aria-expanded="false" aria-controls="a11y-panel">
+          <span aria-hidden="true">Aa</span>
+          <span>خوانایی</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- پنل تنظیمات دسترس‌پذیری در اختیار کاربر -->
+  <section id="a11y-panel" class="a11y-panel" aria-label="تنظیمات خوانایی و نمایش" hidden>
+    <div class="container a11y-grid">
+      <div class="a11y-group" role="group" aria-label="اندازه متن">
+        <span class="a11y-label">اندازه متن:</span>
+        <button type="button" class="chip-toggle" data-font="sm" aria-pressed="false">کوچک</button>
+        <button type="button" class="chip-toggle" data-font="md" aria-pressed="true">عادی</button>
+        <button type="button" class="chip-toggle" data-font="lg" aria-pressed="false">بزرگ</button>
+        <button type="button" class="chip-toggle" data-font="xl" aria-pressed="false">خیلی بزرگ</button>
+      </div>
+
+      <div class="a11y-group">
+        <button type="button" class="chip-toggle" id="btn-contrast-toggle" aria-pressed="false">
+          کنتراست بالا
+        </button>
+        <button type="button" class="chip-toggle" id="btn-motion-toggle" aria-pressed="false">
+          کاهش حرکت و انیمیشن
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- محتوای اصلی -->
+  <main id="main-content" class="container">
+    <!-- ==================== ۱. صفحه کاوش رویدادها ==================== -->
+    <section id="view-explore" class="view-section" aria-labelledby="explore-heading">
+      <div class="hero">
+        <span class="hero-eyebrow">جمع‌های کوچک، جزئیات روشن</span>
+        <h1 id="explore-heading">برای علاقه‌های مشترک، یک دورهمی تازه پیدا کنید</h1>
+        <p>
+          رویدادهای حضوری را بر اساس شهر، زمان و علاقه مرور کنید؛ یا اگر میزبان هستید، برنامه و شرایط حضورتان را روشن بنویسید.
+          موضوع، وضعیت مکان، هزینهٔ اعلام‌شده و قواعد حضور هر رویداد را پیش از ثبت‌نام ببینید.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="hero-go-filter">دیدن دورهمی‌های پیش‌رو</button>
+          <button type="button" class="btn btn-warm" data-nav="create">ساختن یک رویداد</button>
+          <button type="button" class="btn btn-secondary" data-nav="venues">دیدن یا معرفی مکان</button>
+          <a class="btn btn-ghost" href="#email-registration">دریافت خبرهای دورهمی</a>
+        </div>
+        <div class="hero-pillars">
+          <span class="hero-pillar">🔒 حریم خصوصی: عدم نمایش عمومی شماره تماس</span>
+          <span class="hero-pillar">🛡️ ایمنی زیر ۱۸ سال: صرفاً رویداد خانوادگی با سرپرست</span>
+          <span class="hero-pillar">🚩 گزارش آسان تخلف در هر صفحه</span>
+        </div>
+      </div>
+
+      <!-- ثبت ایمیل برای خبررسانی؛ تا آماده‌شدن سرویس امن، فقط پیش‌نمایش است. -->
+      <section class="email-signup-section" id="email-registration" aria-labelledby="email-signup-heading">
+        <div class="email-signup-card">
+          <div class="email-signup-copy">
+            <span class="email-signup-eyebrow">خبرهای دورهمی</span>
+            <h2 id="email-signup-heading">از برنامه‌های تازه باخبر شو</h2>
+            <p>اگر دوست داری، ایمیلت را برای دریافت خبر رویدادها و به‌روزرسانی‌های دورهمی ثبت کن.</p>
+          </div>
+
+          <form id="email-registration-form" class="email-signup-form" novalidate>
+            <div class="field">
+              <label for="email-signup-address">نشانی ایمیل</label>
+              <input
+                id="email-signup-address"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                maxlength="254"
+                dir="ltr"
+                spellcheck="false"
+                required
+                aria-describedby="email-signup-hint email-signup-status"
+                placeholder="name@example.com"
+              />
+              <span class="hint" id="email-signup-hint">فقط نشانی ایمیل می‌خواهیم؛ نام، شماره یا اطلاعات شخصی دیگری لازم نیست.</span>
+            </div>
+
+            <p class="email-signup-purpose">
+              هدف، خبررسانی دربارهٔ رویدادها و به‌روزرسانی‌های دورهمی است. در نسخهٔ واقعی، هر ایمیل راه روشن لغو اشتراک خواهد داشت.
+            </p>
+
+            <label class="email-signup-consent" for="email-signup-consent">
+              <input id="email-signup-consent" name="consent" type="checkbox" value="yes" required />
+              <span>با استفاده از ایمیلم فقط برای همین اطلاع‌رسانی‌ها موافقم.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary email-signup-submit">
+              <span class="email-signup-spinner" aria-hidden="true" hidden></span>
+              <span id="email-signup-submit-label">ثبت ایمیل</span>
+            </button>
+            <div class="email-signup-status" id="email-signup-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+            <p class="email-signup-note">فعلاً نسخهٔ نمایشی است؛ هیچ ایمیلی ارسال یا در مرورگر ذخیره نمی‌شود.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- نوار فیلترها -->
+      <div class="filter-box" id="explore-filters" aria-label="جست‌وجو و فیلتر رویدادها">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="filter-search">جست‌وجو</label>
+            <input type="text" id="filter-search" placeholder="عنوان، موضوع، میزبان یا محدوده..." />
+          </div>
+          <div class="field">
+            <label for="filter-city">شهر</label>
+            <select id="filter-city">
+              <option value="">همه شهرها</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-language">زبان رویداد</label>
+            <select id="filter-language">
+              <option value="">همه زبان‌ها</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-price">هزینه</label>
+            <select id="filter-price">
+              <option value="">همه حالت‌ها</option>
+              <option value="free">رایگان</option>
+              <option value="venue_order">سفارش در مکان</option>
+              <option value="paid">دارای هزینه بلیت</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-status">وضعیت رویداد</label>
+            <select id="filter-status">
+              <option value="">همه وضعیت‌ها</option>
+              <option value="published">منتشرشده</option>
+              <option value="pending_venue">در انتظار تأیید مکان</option>
+              <option value="full">تکمیل ظرفیت</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-footer">
+          <label class="checkbox-row">
+            <input type="checkbox" id="filter-family-only" />
+            <span>فقط رویدادهای خانوادگی (مناسب زیر ۱۸ سال با حضور سرپرست)</span>
+          </label>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="results-count" class="section-subtitle" aria-live="polite"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-filters">پاک کردن فیلترها</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- نوار دسته‌بندی‌ها -->
+      <div class="category-strip" id="category-strip" role="group" aria-label="فیلتر سریع دسته‌بندی"></div>
+
+      <!-- اطلاعیه شفافیت آگهی معرفی‌شده -->
+      <div id="category-disclaimer" class="notice notice-info" hidden></div>
+
+      <!-- فهرست کارت‌های رویداد -->
+      <div id="events-grid" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== ۲. گروه‌های هم‌مسیر ==================== -->
+    <section id="view-groups" class="view-section" aria-labelledby="groups-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="groups-heading">گروه‌های هم‌مسیر</h2>
+          <p class="section-subtitle">جمع‌های کوچک برای کتاب، زبان و سرگرمی؛ جزئیات نمونه‌اند و راه تماس خصوصی منتشر نمی‌شود.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-create-group">+ پیشنهاد ساخت گروه</button>
+      </div>
+
+      <div class="notice notice-warning" role="note">
+        <strong>ایمنی و حریم خصوصی:</strong>
+        این نسخهٔ نمایشی برای گروه‌های ۱۸ سال به بالا طراحی شده و سن را راستی‌آزمایی نمی‌کند. برای افراد زیر ۱۸ سال، تعامل حضوری فقط در قالب رویداد خانوادگی همراه سرپرست و پس از بررسی حقوقی محلی قابل طرح است. شماره تماس و نشانی دقیق وارد نکنید.
+      </div>
+
+      <div class="filter-box" aria-label="جست‌وجو و فیلتر گروه‌ها">
+        <div class="filter-grid group-filter-grid">
+          <div class="field">
+            <label for="group-search">جست‌وجو</label>
+            <input type="text" id="group-search" placeholder="نام گروه، موضوع یا محدوده..." />
+          </div>
+          <div class="field">
+            <label for="group-filter-city">شهر</label>
+            <select id="group-filter-city"><option value="">همهٔ شهرها</option></select>
+          </div>
+          <div class="field">
+            <label for="group-filter-topic">موضوع</label>
+            <select id="group-filter-topic">
+              <option value="">همهٔ موضوع‌ها</option>
+              <option value="books">کتاب و مطالعه</option>
+              <option value="language">یادگیری زبان</option>
+              <option value="conversation">گفت‌وگو و آشنایی</option>
+              <option value="games">بازی و سرگرمی</option>
+              <option value="art">هنر، سینما و موسیقی</option>
+              <option value="nature">طبیعت و پیاده‌روی شهری</option>
+              <option value="career">کار، مهارت و سواد مالی</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-footer">
+          <span id="groups-count" class="section-subtitle" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-group-filters">پاک‌کردن فیلترها</button>
+        </div>
+      </div>
+
+      <div id="groups-personal-status" class="panel-box" role="status" aria-live="polite"></div>
+      <div id="groups-grid" class="cards-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== ۲. صفحه مکان‌ها ==================== -->
+    <section id="view-venues" class="view-section" aria-labelledby="venues-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="venues-heading">مکان‌های میزبانی رویداد</h2>
+          <p class="section-subtitle">کافه‌ها، کتاب‌فروشی‌ها و فضاهای فرهنگی برای برگزاری دورهمی‌ها</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-open-add-venue">+ معرفی مکان جدید (نمونه)</button>
+      </div>
+
+      <div class="notice notice-warning">
+        <strong>شفافیت مهم:</strong> ثبت پروفایل مکان در سامانه به معنای تضمین کیفیت، تأیید قانونی یا تضمین قطعی رزرو نیست. پیش از برگزاری، شرایط و هزینه‌ها را با مکان‌دار نهایی کنید.
+      </div>
+
+      <div class="filter-box">
+        <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <div class="field">
+            <label for="venue-filter-city">فیلتر شهر</label>
+            <select id="venue-filter-city">
+              <option value="">همه شهرها</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="venue-filter-amenity">امکانات مورد نیاز</label>
+            <select id="venue-filter-amenity">
+              <option value="">همه امکانات</option>
+              <option value="فضای آرام">فضای آرام</option>
+              <option value="اینترنت وای‌فای">اینترنت وای‌فای</option>
+              <option value="نمایشگر/ویدئو پروژکتور">نمایشگر/ویدئو پروژکتور</option>
+              <option value="دسترسی هم‌کف برای ویلچر">دسترسی هم‌کف برای ویلچر</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="venues-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- ==================== ۳. ساخت مرحله‌ای رویداد ==================== -->
+    <section id="view-create" class="view-section" aria-labelledby="create-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="create-heading">ساخت رویداد جدید (فرآیند ۴ مرحله‌ای)</h2>
+          <p class="section-subtitle">طراحی‌شده برای برگزارکنندگان تازه‌کار و باتجربه؛ اگر هنوز مکان ندارید، می‌توانید درخواست مکان ثبت کنید.</p>
+        </div>
+      </div>
+
+      <div class="wizard-card">
+        <ol class="stepper" id="wizard-stepper" aria-label="مراحل ساخت رویداد">
+          <li class="step-item active" data-step="1">۱. اطلاعات پایه</li>
+          <li class="step-item" data-step="2">۲. زمان و مکان</li>
+          <li class="step-item" data-step="3">۳. ظرفیت و هزینه</li>
+          <li class="step-item" data-step="4">۴. قوانین و انتشار</li>
+        </ol>
+
+        <form id="event-wizard-form" novalidate>
+          <!-- گام ۱ -->
+          <div class="wizard-step" data-step="1">
+            <div class="form-grid-2">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-title">عنوان روشن رویداد *</label>
+                <input type="text" id="evt-title" required placeholder="مثلاً: دورهمی کتاب‌خوانی رمان‌های کوتاه" />
+                <span class="error-msg" id="err-evt-title"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-category">دسته‌بندی *</label>
+                <select id="evt-category" required></select>
+                <span class="error-msg" id="err-evt-category"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-language">زبان رویداد *</label>
+                <select id="evt-language" required></select>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-summary">خلاصه کوتاه (حداکثر ۱۶۰ کاراکتر) *</label>
+                <input type="text" id="evt-summary" maxlength="160" required placeholder="یک جمله روشن که بگوید در این رویداد چه اتفاقی می‌افتد..." />
+                <span class="error-msg" id="err-evt-summary"></span>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-description">توضیح کامل رویداد *</label>
+                <textarea id="evt-description" required placeholder="چه کسانی مخاطب این رویداد هستند؟ نیاز به پیش‌زمینه هست یا نه؟"></textarea>
+                <span class="error-msg" id="err-evt-description"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- گام ۲ -->
+          <div class="wizard-step" data-step="2" hidden>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="evt-jalali-date">تاریخ شمسی رویداد *</label>
+                <input type="text" id="evt-jalali-date" required placeholder="مثلاً ۱۴۰۵/۱۰/۰۵" value="۱۴۰۵/۱۰/۰۵" />
+                <span class="hint">در نسخه اصلی، تقویم شمسی تعاملی همراه با ذخیره استاندارد UTC/ISO استفاده می‌شود.</span>
+                <span class="error-msg" id="err-evt-jalali-date"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-start-time">ساعت شروع (به وقت محلی) *</label>
+                <input type="text" id="evt-start-time" required placeholder="۱۷:۳۰" value="۱۷:۳۰" />
+                <span class="error-msg" id="err-evt-start-time"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-duration">مدت زمان تقریبی (دقیقه) *</label>
+                <input type="number" id="evt-duration" min="30" max="480" value="90" required />
+              </div>
+
+              <div class="field">
+                <label for="evt-city">شهر *</label>
+                <select id="evt-city" required></select>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-venue-mode">وضعیت مکان *</label>
+                <select id="evt-venue-mode">
+                  <option value="existing">انتخاب از مکان‌های ثبت‌شده</option>
+                  <option value="need_venue">هنوز مکان پیدا نشده (ثبت درخواست مکان برای مکان‌داران)</option>
+                  <option value="self_venue">خودم مکان‌دار و میزبان هستم (وارد کردن محدوده تقریبی)</option>
+                </select>
+              </div>
+
+              <div class="field" id="wrap-existing-venue" style="grid-column: 1 / -1;">
+                <label for="evt-venue-id">انتخاب مکان</label>
+                <select id="evt-venue-id"></select>
+              </div>
+
+              <div class="field" id="wrap-venue-needs" style="grid-column: 1 / -1;" hidden>
+                <label for="evt-venue-needs">نیازمندی‌های مکان (برای ارسال به مکان‌داران)</label>
+                <input type="text" id="evt-venue-needs" placeholder="مثلاً: میز برای ۱۲ نفر، فضای کم‌صدا، امکان سفارش چای" />
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-area">محدوده تقریبی (از وارد کردن نشانی دقیق منزل خودداری کنید) *</label>
+                <input type="text" id="evt-area" required placeholder="مثلاً: محدوده میدان ولیعصر یا چهارباغ" />
+                <span class="error-msg" id="err-evt-area"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- گام ۳ -->
+          <div class="wizard-step" data-step="3" hidden>
+            <div class="notice notice-warning">
+              <strong>سیاست ایمنی سن در نسخه اول:</strong>
+              ثبت‌نام مستقل افراد زیر ۱۸ سال در نسخه اولیه غیرفعال است. رویدادهای مناسب زیر ۱۸ سال باید به‌صورت «خانوادگی با حضور و مسئولیت سرپرست» تعریف شوند.
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="evt-capacity">ظرفیت کل (نفر) *</label>
+                <input type="number" id="evt-capacity" min="2" max="100" value="12" required />
+                <span class="error-msg" id="err-evt-capacity"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-age-policy">شرایط سنی *</label>
+                <select id="evt-age-policy">
+                  <option value="adult">۱۸ سال به بالا (پیش‌فرض نسخه اول)</option>
+                  <option value="family">خانوادگی (۱۰ تا ۷۰ سال — زیر ۱۸ سال فقط با همراهی سرپرست)</option>
+                  <option value="custom_adult">بازه سنی مشخص بزرگسال (نیازمند دلیل روشن)</option>
+                </select>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-age-reason">توضیح یا دلیل شرایط سنی (برای شفافیت با شرکت‌کنندگان)</label>
+                <input type="text" id="evt-age-reason" placeholder="مثلاً: رویداد در محیط کافه و ویژه بزرگسالان است" />
+              </div>
+
+              <div class="field">
+                <label for="evt-price-type">مدل هزینه *</label>
+                <select id="evt-price-type">
+                  <option value="free">رایگان</option>
+                  <option value="venue_order">رایگان + هزینه سفارش در مکان</option>
+                  <option value="paid">دارای هزینه بلیت (به تومان — پرداخت نمایشی)</option>
+                </select>
+              </div>
+
+              <div class="field" id="wrap-price-amount" hidden>
+                <label for="evt-price-toman">مبلغ به تومان (نه ریال)</label>
+                <input type="number" id="evt-price-toman" min="0" step="10000" value="150000" />
+                <span class="hint">واحد پول همیشه به‌صورت «تومان» نمایش داده می‌شود تا اشتباه با ریال رخ ندهد.</span>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-price-details">جزئیات هزینه (مبلغ دقیقاً شامل چیست؟) *</label>
+                <input type="text" id="evt-price-details" required value="شرکت رایگان است؛ سفارش از کافه بر عهده هر فرد خواهد بود." />
+                <span class="error-msg" id="err-evt-price-details"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- گام ۴ -->
+          <div class="wizard-step" data-step="4" hidden>
+            <div class="form-grid-2">
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-schedule">برنامه تقریبی رویداد</label>
+                <textarea id="evt-schedule" placeholder="مثلاً: ۱۷:۰۰ خوش‌آمدگویی • ۱۷:۲۰ بخش اصلی • ۱۸:۳۰ جمع‌بندی"></textarea>
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="evt-rules">قوانین رفتار و حضور *</label>
+                <textarea id="evt-rules" required>رعایت احترام متقابل، عدم عکاسی بدون اجازه و پرهیز از هرگونه مزاحمت یا تبلیغات ناخواسته.</textarea>
+                <span class="error-msg" id="err-evt-rules"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-deadline">مهلت ثبت‌نام</label>
+                <input type="text" id="evt-deadline" value="تا ۶ ساعت پیش از شروع رویداد" />
+              </div>
+
+              <div class="field">
+                <label for="evt-cancel-policy">روش و شرایط لغو</label>
+                <input type="text" id="evt-cancel-policy" value="لغو ثبت‌نام حداقل ۶ ساعت پیش از شروع از طریق پنل من" />
+              </div>
+            </div>
+
+            <div class="notice notice-info" style="margin-top:14px;">
+              <strong>پیش‌نمایش وضعیت انتشار:</strong>
+              اگر گزینه «هنوز مکان پیدا نشده» را انتخاب کرده باشید، رویداد با وضعیت «در انتظار تأیید مکان» ثبت می‌شود و درخواست مکان برای مکان‌داران هم‌شهر ارسال خواهد شد.
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" class="btn btn-secondary" id="btn-wizard-prev" hidden>مرحله قبل</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-right:auto;">
+              <button type="button" class="btn btn-ghost" id="btn-wizard-draft" hidden>ذخیره به‌عنوان پیش‌نویس</button>
+              <button type="button" class="btn btn-primary" id="btn-wizard-next">مرحله بعد</button>
+              <button type="submit" class="btn btn-warm" id="btn-wizard-submit" hidden>انتشار رویداد (نمایشی)</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ۴. پنل من (چندنقشی) ==================== -->
+    <section id="view-dashboard" class="view-section" aria-labelledby="dashboard-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="dashboard-heading">پنل من — مدیریت نقش‌ها و رویدادها</h2>
+          <p class="section-subtitle">یک حساب کاربری می‌تواند هم‌زمان شرکت‌کننده، برگزارکننده و مکان‌دار باشد؛ مجوز هر نقش جداگانه مشخص است.</p>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="بخش‌های پنل کاربری">
+        <button type="button" class="tab-btn" role="tab" data-dash-tab="participant" aria-selected="true">پنل شرکت‌کننده</button>
+        <button type="button" class="tab-btn" role="tab" data-dash-tab="organizer" aria-selected="false">پنل برگزارکننده</button>
+        <button type="button" class="tab-btn" role="tab" data-dash-tab="venue_owner" aria-selected="false">پنل مکان‌دار</button>
+        <button type="button" class="tab-btn" role="tab" data-dash-tab="profile" aria-selected="false">پروفایل و حریم خصوصی</button>
+      </div>
+
+      <div id="dashboard-content"></div>
+    </section>
+
+    <!-- ==================== ۵. پنل نظارت آزمایشی ==================== -->
+    <section id="view-moderation" class="view-section" aria-labelledby="moderation-heading" hidden>
+      <div class="section-header">
+        <div>
+          <h2 id="moderation-heading">پنل رسیدگی به گزارش‌ها (فقط جهت نمایش نمونه اولیه)</h2>
+          <p class="section-subtitle">شبیه‌سازی جریان گزارش تخلف و تصمیم‌گیری مدیر سامانه</p>
+        </div>
+      </div>
+
+      <div class="notice notice-danger">
+        <strong>هشدار معماری و امنیت:</strong>
+        در محصول واقعی، پنل مدیریت و نظارت <strong>هرگز</strong> در رابط عمومی سایت یا بدون احراز هویت چندمرحله‌ای و بررسی نقش در سمت سرور در دسترس نیست. همچنین تنظیمات سرور، کلیدهای محرمانه و دسترسی مستقیم پایگاه داده نباید در رابط وب عمومی قرار بگیرند.
+      </div>
+
+      <div id="moderation-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0 0 6px;">
+        <strong>دورهمی (نمونه اولیه تعاملی)</strong> — ساخته‌شده با HTML، CSS و JavaScript خالص برای آزمون تجربه کاربری.
+      </p>
+      <p style="margin:0;">
+        هیچ سامانه‌ای «کاملاً امن» نیست؛ پیش از انتشار عمومی و دریافت داده واقعی کاربران، بررسی حقوقی، امنیتی و راه‌اندازی سرور امن ضروری است.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ناوبری پایین موبایل -->
+  <nav class="mobile-nav" aria-label="ناوبری موبایل">
+    <button type="button" class="mobile-nav-btn" data-nav="explore" aria-current="page">
+      <span aria-hidden="true">🔍</span><span>رویدادها</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="groups">
+      <span aria-hidden="true">🤝</span><span>گروه‌ها</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="venues">
+      <span aria-hidden="true">☕</span><span>مکان‌ها</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="create">
+      <span aria-hidden="true">➕</span><span>ساخت</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="dashboard">
+      <span aria-hidden="true">👤</span><span>پنل من</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="moderation">
+      <span aria-hidden="true">🛡️</span><span>نظارت</span>
+    </button>
+  </nav>
+
+  <!-- مودال عمومی برای جزئیات رویداد، مکان، گروه، گزارش و فرم‌ها -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">عنوان</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-close" aria-label="بستن پنجره">بستن ✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ناحیه اعلان‌ها -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/supabase-config.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/supabase-auth.js"></script>
+  <script src="scripts/email-registration.js"></script>
+</body>
+</html>
