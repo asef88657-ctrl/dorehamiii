@@ -1,0 +1,134 @@
+/* ========================================================================
+   دورهمی — توکن‌های بصری
+   الهام از پالت گرم نمونهٔ کافه گفتگو؛ هویت و ساختار محصول دورهمی حفظ می‌شود.
+   تنظیمات روشن/تاریک، کنتراست، اندازهٔ متن و کاهش حرکت در اختیار کاربر است.
+   ======================================================================== */
+
+:root {
+  /* پس از دریافت فونت کاربر، فایل محلی آن با نام DorehamiUserFont در این فهرست فعال می‌شود. */
+  --font-sans: "DorehamiUserFont", "Vazirmatn", "IRANSansX", "Dana", Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-scale: 1;
+
+  /* روشن: کرم، قهوه‌ای، سبز مریم‌گلی و تأکید آجری */
+  --bg-page: #f5efe5;
+  --bg-surface: #fffdf9;
+  --bg-surface-muted: #f1e8db;
+  --bg-surface-elevated: #fffdf9;
+  --bg-accent-soft: #e9eee2;
+  --bg-warm-soft: #f6ecd9;
+  --bg-danger-soft: #f8e6df;
+  --bg-info-soft: #efebe3;
+
+  --text-primary: #29251f;
+  --text-secondary: #5b554b;
+  --text-muted: #6e675d;
+  --text-on-brand: #ffffff;
+
+  --brand-primary: #60432f;
+  --brand-primary-hover: #4d3525;
+  --brand-warm: #b25a34;
+  --brand-warm-hover: #984a2b;
+
+  --status-success: #4f7350;
+  --status-warning: #815f1b;
+  --status-danger: #9d3e2d;
+  --status-info: #536b75;
+
+  --border-subtle: #e8dfd1;
+  --border-strong: #d4c7b5;
+  --focus-ring: #765033;
+
+  --shadow-sm: 0 2px 8px rgba(54, 39, 25, 0.055);
+  --shadow-md: 0 8px 24px rgba(54, 39, 25, 0.085);
+  --shadow-lg: 0 18px 44px rgba(54, 39, 25, 0.15);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --transition-theme: 180ms ease;
+  --transition-fast: 150ms ease;
+
+  --sky-gradient: linear-gradient(130deg, #fffaf2 0%, #f1e8db 58%, #e9eee2 100%);
+}
+
+/* تاریک گرم؛ با مشکی مطلق جایگزین نشده است. */
+[data-theme="dark"] {
+  --bg-page: #1a1916;
+  --bg-surface: #25221e;
+  --bg-surface-muted: #302b25;
+  --bg-surface-elevated: #302820;
+  --bg-accent-soft: #2b3429;
+  --bg-warm-soft: #3b2d20;
+  --bg-danger-soft: #3b2521;
+  --bg-info-soft: #272e30;
+
+  --text-primary: #f2ece2;
+  --text-secondary: #d2c9bc;
+  --text-muted: #b0a797;
+  --text-on-brand: #ffffff;
+
+  --brand-primary: #78563b;
+  --brand-primary-hover: #8a6445;
+  --brand-warm: #94502f;
+  --brand-warm-hover: #a85e3a;
+
+  --status-success: #9bbd98;
+  --status-warning: #e4c178;
+  --status-danger: #e79b8d;
+  --status-info: #a9c4ce;
+
+  --border-subtle: #40382f;
+  --border-strong: #594c3e;
+  --focus-ring: #e7b88e;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.45);
+
+  --sky-gradient: linear-gradient(130deg, #29241e 0%, #30281f 58%, #283027 100%);
+}
+
+/* کنتراست بالا: انتخاب مستقیم کاربر؛ نشانه‌ها فقط به رنگ وابسته نیستند. */
+[data-contrast="high"] {
+  --border-subtle: #665b4e;
+  --border-strong: #3e342a;
+  --text-secondary: #342c23;
+  --text-muted: #493f34;
+  --brand-primary: #402b1c;
+  --brand-primary-hover: #2f1d12;
+  --focus-ring: #21160e;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --bg-page: #0e0d0b;
+  --bg-surface: #191713;
+  --bg-surface-muted: #24201a;
+  --text-primary: #ffffff;
+  --text-secondary: #f2ece2;
+  --text-muted: #ddd3c5;
+  --border-subtle: #8e7d68;
+  --border-strong: #c4b39c;
+  --brand-primary: #62462e;
+  --brand-primary-hover: #79583a;
+  --focus-ring: #ffffff;
+}
+
+/* مقیاس اندازهٔ متن همیشه با انتخاب کاربر کنترل می‌شود. */
+[data-font-size="sm"] { --font-scale: 0.92; }
+[data-font-size="md"] { --font-scale: 1; }
+[data-font-size="lg"] { --font-scale: 1.12; }
+[data-font-size="xl"] { --font-scale: 1.24; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-theme: 0ms;
+    --transition-fast: 0ms;
+  }
+}
+
+[data-reduced-motion="true"] {
+  --transition-theme: 0ms;
+  --transition-fast: 0ms;
+}
